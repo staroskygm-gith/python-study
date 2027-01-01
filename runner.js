@@ -11,7 +11,25 @@ class _Out:
         return len(s)
     def flush(self): pass
 
-def _run(src, stdin):
+class _Enough(BaseException): pass
+
+def _short(v, n=36):
+    try: t = repr(v)
+    except Exception: t = "?"
+    return t if len(t) <= n else t[:n - 1] + "…"
+
+def _view(v):
+    if isinstance(v, (list, tuple)): return {"k": type(v).__name__, "id": id(v), "v": [_short(x, 16) for x in v[:12]], "n": len(v)}
+    if isinstance(v, (set, frozenset)): return {"k": "set", "id": id(v), "v": [_short(x, 16) for x in list(v)[:12]], "n": len(v)}
+    if isinstance(v, dict): return {"k": "dict", "id": id(v), "v": [[_short(a, 16), _short(b, 20)] for a, b in list(v.items())[:12]], "n": len(v)}
+    if type(v).__module__ == "__main__": return {"k": type(v).__name__ + " 객체", "id": id(v), "v": [[a, _short(b, 20)] for a, b in list(vars(v).items())[:12]], "n": 0} if hasattr(v, "__dict__") else {"k": "", "v": _short(v)}
+    return {"k": type(v).__name__, "v": _short(v)}
+
+def _vars(d):
+    skip = (type(sys), type(_short), type, type(len))
+    return [[k, _view(v)] for k, v in list(d.items()) if not k.startswith(("_", ".")) and not isinstance(v, skip)][:12]
+
+def _run(src, stdin, trace=False):
     out, lines = _Out(), iter(stdin.split("\n") if stdin else [])
     def ask(prompt=""):
         if echo: print(prompt, end="")
@@ -23,17 +41,30 @@ def _run(src, stdin):
     if not echo: lines = iter(stdin[1:].split("\n"))
     g = {"__name__": "__main__", "__builtins__": {**vars(builtins), "input": ask}}
     err = kind = None
+    full = False
     linecache.cache["main.py"] = (len(src), None, [l + "\n" for l in src.split("\n")], "main.py")
+    steps = []
+    def tracer(f, ev, arg):
+        if f.f_code.co_filename != "main.py": return None
+        if ev in ("line", "return") and not f.f_code.co_name.startswith("<") or ev == "line" and f.f_code.co_name == "<module>":
+            if len(steps) >= 300: raise _Enough
+            inside = f.f_code.co_name != "<module>"
+            steps.append({"line": f.f_lineno, "out": out.size, "fn": f.f_code.co_name if inside else "", "g": _vars(g), "l": _vars(f.f_locals) if inside else [], "ret": _short(arg) if ev == "return" else None})
+        return tracer
     with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
-        try: exec(compile(src, "main.py", "exec"), g)
-        except SystemExit: pass
+        try:
+            code = compile(src, "main.py", "exec")
+            if trace: sys.settrace(tracer)
+            try: exec(code, g)
+            finally: sys.settrace(None)
+        except (SystemExit, _Enough) as e: full = isinstance(e, _Enough)
         except BaseException as e:
             kind = type(e).__name__
             tb = e.__traceback__.tb_next
             while tb and tb.tb_frame.f_code.co_filename != "main.py": tb = tb.tb_next
             frames = [f for f in traceback.extract_tb(tb) if f.filename == "main.py"]
             err = "".join(traceback.format_list(frames) + traceback.format_exception_only(e)).rstrip()
-    return json.dumps({"out": "".join(out.parts), "err": err, "kind": kind})
+    return json.dumps({"out": "".join(out.parts), "err": err, "kind": kind, "steps": steps, "full": full, "end": _vars(g) if trace else []})
 `;
 if (typeof importScripts === 'function') {
   const CDN = 'https://cdn.jsdelivr.net/pyodide/v0.28.3/full/';
@@ -62,6 +93,6 @@ if (typeof importScripts === 'function') {
   ready.catch(() => {});
   onmessage = async ({data}) => {
     const run = await ready;
-    postMessage({id: data.id, res: data.jobs.map(j => JSON.parse(run(j.src, j.stdin || '')))});
+    postMessage({id: data.id, res: data.jobs.map(j => JSON.parse(run(j.src, j.stdin || '', !!j.trace)))});
   };
 }
