@@ -6,6 +6,7 @@
 - `visuals.js`: 움직이는 그림
 - `glossary.js`: 검색용 용어 사전
 - `practice.js`: 연습 문제 72개와 단원별 실력 점검
+- `guide.js`: 길잡이(사용법, 다음 할 일 추천, 오류·오답 설명)
 - `runner.js`: 파이썬 실행
 - `sw.js`: 오프라인 저장. 파일을 고쳐 올릴 때 `VERSION`을 바꿔 주세요.
 

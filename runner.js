@@ -63,7 +63,7 @@ def _run(src, stdin, trace=False):
             tb = e.__traceback__.tb_next
             while tb and tb.tb_frame.f_code.co_filename != "main.py": tb = tb.tb_next
             frames = [f for f in traceback.extract_tb(tb) if f.filename == "main.py"]
-            err = "".join(traceback.format_list(frames) + traceback.format_exception_only(e)).rstrip()
+            err = "".join(traceback.format_list(frames) + list(traceback.TracebackException(type(e), e, e.__traceback__).format_exception_only())).rstrip()
     return json.dumps({"out": "".join(out.parts), "err": err, "kind": kind, "steps": steps, "full": full, "end": _vars(g) if trace else []})
 `;
 if (typeof importScripts === 'function') {
