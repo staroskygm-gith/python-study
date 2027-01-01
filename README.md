@@ -5,6 +5,7 @@
 - `lessons.js`: 강의 내용
 - `visuals.js`: 움직이는 그림
 - `glossary.js`: 검색용 용어 사전
+- `practice.js`: 연습 문제 72개와 단원별 실력 점검
 - `runner.js`: 파이썬 실행
 - `sw.js`: 오프라인 저장. 파일을 고쳐 올릴 때 `VERSION`을 바꿔 주세요.
 
