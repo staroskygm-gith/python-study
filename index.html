@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>틈틈이 파이썬</title>
+<meta name="claude:search" content="휴대폰에서 파이썬을 기초부터 배우는 학습 앱. 24개의 짧은 강의에서 설명을 읽고, 예제를 고쳐 실행하고, 퀴즈와 자동 채점 코딩 문제를 푼다. 틀린 문제 복습과 자유 연습장이 있다. 파란색과 노란색 화면에 뱀 모양 진도 지도가 있다. Python tutorial, coding course.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#26597f">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1c2b);--ink:light-dark(#10283d,#e9f1f8);--soft:light-dark(#4b6478,#a5bccf);--blue:#26597f;--link:light-dark(#26597f,#8fc4ea);--yel:#ffd43b;--card:light-dark(#eaf1f7,#173049);--code:#10283d;--line:light-dark(#c3d3e0,#31506b);--ok:light-dark(#1b6b3a,#8fdca9);--no:light-dark(#b02a1c,#ffab9f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{height:100%;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:17px/1.65 "IBM Plex Sans KR","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+h1,h2,p{margin:0}h1,h2{line-height:1.2}
+button,textarea{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:10px;padding:8px 16px;background:var(--card);cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.5}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.go{background:var(--yel);color:#10283d;font-weight:700}
+.wrap{max-width:640px;margin:auto;padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}
+header{background:var(--blue);color:#fff;padding-top:calc(20px + env(safe-area-inset-top))}
+header h1{font-size:32px}header p{color:#dcebf6}
+header .go{width:100%;min-height:52px;margin:4px 0 22px;font-size:18px}
+#snake{display:block;width:100%;max-height:330px;margin:8px 0}
+#snake a{cursor:pointer}#snake text{font:700 13px "IBM Plex Sans KR",sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+main{padding-block:24px calc(110px + env(safe-area-inset-bottom))}
+h2{font-size:24px;margin-bottom:10px}
+#list h2{font-size:19px;margin:26px 0 4px}#list h2:first-child{margin-top:0}
+#list button{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;background:none;border-radius:0;border-bottom:1px solid var(--line);padding:12px 2px;text-align:left}
+#list span{color:var(--soft);font-size:14px;flex:none}#list .ok{color:var(--ok);font-weight:500}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:2}
+nav div{display:flex;gap:8px;padding-block:8px}nav button{flex:1;background:none}nav [aria-current]{background:var(--blue);color:#fff;font-weight:700}
+#foot button{background:var(--card)}#foot .go{flex:2;background:var(--yel)}
+.top{display:flex;align-items:center;gap:12px;background:var(--blue);color:#fff;padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:8px}
+.top button{background:none;padding-inline:4px;flex:none}.top b{flex:1}
+.bar{height:5px;background:var(--card)}.bar i{display:block;height:100%;background:var(--yel)}
+code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:var(--card);border-radius:4px;padding:1px 5px}
+pre{margin:14px 0 0;padding:14px;border-radius:10px;font:15px/1.6 "IBM Plex Mono",monospace;overflow-x:auto;white-space:pre-wrap}
+pre.src{background:var(--code);color:#fff;white-space:pre}
+.ed{margin-top:16px;background:var(--code);color:#fff;border-radius:12px;overflow:hidden}
+.ed textarea{display:block;width:100%;border:0;background:none;color:#fff;padding:14px;font:16px/1.6 "IBM Plex Mono",monospace;resize:vertical;white-space:pre;overflow-x:auto;tab-size:4}
+.ed textarea:focus{outline:0;box-shadow:inset 0 0 0 2px var(--yel)}
+.keys{display:flex;overflow-x:auto;border-bottom:1px solid #31506b}.keys button{flex:none;min-width:44px;padding:4px 10px;background:none;color:#fff;border-radius:0;font-family:"IBM Plex Mono",monospace}
+.ed label{display:block;padding:8px 14px 0;font-size:14px;color:#bcd3e5;border-top:1px solid #31506b}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.row .go{flex:1}
+.out{background:var(--card)}.out .e{color:var(--no)}.out:empty{display:none}
+.say{margin-top:14px;padding:14px;border-radius:10px;background:var(--card)}.say:empty{display:none}.say.ok b:first-child{color:var(--ok)}.say.no b:first-child{color:var(--no)}
+.opts{display:grid;gap:10px;margin-top:16px}.opts button{text-align:left;padding:12px 14px;border:2px solid transparent;font-family:"IBM Plex Mono","IBM Plex Sans KR",monospace;font-size:16px}
+.opts button:disabled{opacity:1;cursor:default}.opts .ok{border-color:var(--ok)}.opts .no{border-color:var(--no)}
+.note{color:var(--soft);font-size:14px;margin-top:10px}
+[hidden]{display:none!important}
+</style></head><body>
+<div id="app"><p class="wrap" style="padding-block:40px">틈틈이 파이썬을 여는 중입니다.</p></div>
+<script src="lessons.js"></script>
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), app = $('#app');
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const md = s => esc(s).replace(/~(.+?)~/g, '<code>$1</code>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+
+/* 진도 저장: 이 기기(localStorage) + 가능하면 계정 공용 저장소(db) */
+const KEY = 'pystudy.v1', S = {done: {}, quiz: {}, step: {}, code: {}};
+try { Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch {}
+const local = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+let doc = null, chain = Promise.resolve();
+const push = () => { if (doc) chain = chain.then(() => doc.set({done: {...S.done}, quiz: JSON.parse(JSON.stringify(S.quiz))})).catch(() => {}); };
+const save = () => { local(); push(); };
+(async () => {
+  const db = await window.claude?.use?.('db'); if (!db) return;
+  const d = db.doc('progress/main'), snap = await d.get();
+  if (snap.metadata?.fromCache) return;
+  const r = snap.exists ? snap.data() : {};
+  for (const [k, v] of Object.entries(r.done || {})) S.done[k] ??= v;
+  for (const [k, v] of Object.entries(r.quiz || {})) if (!S.quiz[k] || S.quiz[k].t < v.t) S.quiz[k] = {...v};
+  doc = d; local();
+  if (Object.keys(S.done).length || Object.keys(S.quiz).length) push();
+  if (view === 'home') home();
+})().catch(() => {});
+
+/* 오프라인 저장 */
+let offline = '';
+const off = s => { offline = s; if ($('#off')) $('#off').textContent = s; };
+(async () => {
+  if (window.claude || !navigator.serviceWorker) return;
+  const YES = '인터넷 없이도 쓸 수 있습니다.';
+  if (navigator.serviceWorker.controller) off(YES); else off('오프라인용 파일을 저장하고 있습니다. 잠시 켜 두세요.');
+  const reg = await navigator.serviceWorker.register('sw.js');
+  const nw = reg.installing;
+  nw?.addEventListener('statechange', () => { if (nw.state === 'redundant' && !reg.active) off('오프라인 저장에 실패했습니다. 와이파이에서 다시 열어 주세요.'); });
+  await navigator.serviceWorker.ready; off(YES);
+  navigator.storage?.persist?.().catch(() => {});
+})().catch(() => { if (!navigator.serviceWorker?.controller) off(''); });
+
+/* 파이썬 실행기 */
+let w, ready = false, status = '', jobId = 0, pend = null;
+const tell = s => { status = s; document.querySelectorAll('.py').forEach(e => e.textContent = s); };
+const drop = () => { w?.terminate(); w = null; ready = false; };
+function boot() {
+  if (w) return;
+  tell('파이썬을 준비하고 있습니다. 처음 한 번은 조금 걸립니다.');
+  const failed = () => { drop(); tell('파이썬을 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 실행해 주세요.'); pend?.(null); };
+  try { w = new Worker('runner.js'); } catch { return failed(); }
+  w.onerror = failed;
+  w.onmessage = ({data: d}) => {
+    if (d.load) tell(`파이썬을 받는 중입니다. ${(d.load / 1048576).toFixed(1)} / 8.2MB`);
+    if (d.ready) { ready = true; tell(''); onReady?.(); }
+    if (d.fail) failed();
+    if (d.id === jobId) pend?.(d.res);
+  };
+}
+let onReady = null;
+function exec(jobs) { // 결과 배열, 시간 초과면 'timeout', 준비 실패면 null
+  return new Promise(ok => {
+    let timer; const id = ++jobId;
+    const end = r => { clearTimeout(timer); pend = onReady = null; ok(r); };
+    pend = end;
+    const send = () => { timer = setTimeout(() => { drop(); boot(); end('timeout'); }, 5000); w.postMessage({id, jobs}); };
+    boot();
+    if (ready) send(); else if (w) onReady = send;
+  });
+}
+const HELP = {NameError: '그런 이름이 없습니다. 오타이거나, 글자에 따옴표를 빼먹었는지 확인하세요.', SyntaxError: '문법이 어긋났습니다. 콜론, 괄호, 따옴표의 짝을 확인하세요.', IndentationError: '들여쓰기가 맞지 않습니다. 콜론 다음 줄은 공백 4칸을 넣으세요.', TypeError: '자료형이 맞지 않습니다. 문자열과 숫자를 섞어 계산하지 않았나요?', ValueError: '값의 내용이 맞지 않습니다. 숫자가 아닌 글자를 int()에 넣지 않았나요?', IndexError: '없는 번호를 꺼냈습니다. 번호는 0부터 시작합니다.', KeyError: '딕셔너리에 없는 키입니다.', ZeroDivisionError: '0으로 나눌 수 없습니다.', AttributeError: '그 값에는 없는 기능입니다. 이름과 자료형을 확인하세요.', EOFError: 'input()이 기다리는데 입력값이 모자랍니다. 입력값 칸에 한 줄씩 적어 주세요.', ModuleNotFoundError: '그런 모듈이 없습니다. 이름을 확인하세요.'};
+const SLOW = '5초가 지나도 끝나지 않아 멈췄습니다. 반복 조건이 언젠가 거짓이 되는지 확인하세요.';
+
+/* 코드 편집기 */
+function editor(box, key, code, input, buttons = '') {
+  const needs = input != null || /input\(/.test(code), saved = S.code[key];
+  box.innerHTML = `<div class="ed"><div class="keys">${['들여쓰기', ...`:()"'=[]{}_#,.+-*/%<>!`].map(k => `<button type="button" data-k="${esc(k)}">${esc(k)}</button>`).join('')}</div>
+<textarea id="src" aria-label="파이썬 코드" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></textarea>
+<div ${needs ? '' : 'hidden'}><label for="inp">입력값 (한 줄에 하나씩)</label><textarea id="inp" rows="2" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea></div></div>
+<div class="row"><button class="${buttons ? '' : 'go'}" id="run">실행</button>${buttons}<button id="undo">처음 코드로</button></div><p class="note py" role="status"></p><pre class="out" id="out" aria-live="polite"></pre>`;
+  const t = $('#src', box), inp = $('#inp', box), out = $('#out', box);
+  const fit = () => { t.rows = Math.max(4, t.value.split('\n').length + 1); };
+  const keep = () => { S.code[key] = [t.value, inp.value]; local(); fit(); if (/input\(/.test(t.value)) inp.closest('div').hidden = false; };
+  [t.value, inp.value] = saved || [code, input || '']; fit();
+  if (/input\(/.test(t.value)) inp.closest('div').hidden = false;
+  const put = s => { t.focus(); t.setRangeText(s, t.selectionStart, t.selectionEnd, 'end'); keep(); };
+  t.oninput = () => { // 휴대폰 키보드가 바꾼 둥근 따옴표를 되돌립니다
+    const p = t.selectionStart, v = t.value.replace(/[“”]/g, '"').replace(/[‘’]/g, "'");
+    if (v !== t.value) { t.value = v; t.setSelectionRange(p, p); } keep();
+  };
+  inp.oninput = keep;
+  t.onkeydown = e => {
+    if (e.isComposing) return;
+    if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); $('#run', box).click(); }
+    else if (e.key === 'Enter') { e.preventDefault(); const line = t.value.slice(0, t.selectionStart).split('\n').pop(); put('\n' + line.match(/^ */)[0] + (/:\s*$/.test(line) ? '    ' : '')); }
+    else if (e.key === 'Backspace' && t.selectionStart === t.selectionEnd && /(^|\n)( {4})+$/.test(t.value.slice(0, t.selectionStart))) { e.preventDefault(); t.setSelectionRange(t.selectionStart - 4, t.selectionStart); put(''); }
+  };
+  const keys = $('.keys', box);
+  keys.onmousedown = e => e.preventDefault();
+  keys.onclick = e => { const k = e.target.dataset.k; if (k) put(k === '들여쓰기' ? '    ' : k); };
+  $('#undo', box).onclick = () => { t.value = code; inp.value = input || ''; delete S.code[key]; local(); fit(); out.textContent = ''; };
+  const show = r => {
+    if (r === null) { out.textContent = ''; return; }
+    if (r === 'timeout') { out.innerHTML = `<span class="e">${SLOW}</span>`; return; }
+    const x = r[0]; out.innerHTML = esc(x.out) + (x.err ? `<span class="e">${esc(x.err)}</span>\n\n${esc(HELP[x.kind] || '마지막 줄의 오류 종류와 줄 번호부터 확인하세요.')}` : x.out ? '' : '실행했지만 출력된 내용이 없습니다.');
+  };
+  $('#run', box).onclick = async e => { const b = e.currentTarget; b.disabled = true; show(await exec([{src: t.value, stdin: inp.value}])); b.disabled = false; };
+  tell(status); boot();
+  return {get src() { return t.value; }, show, out};
+}
+
+/* 퀴즈 */
+function quiz(box, s, key, done) {
+  const order = s.o.map((_, i) => i).sort(() => Math.random() - .5);
+  box.innerHTML = `<h2>${md(s.q)}</h2>${s.code ? `<pre class="src">${esc(s.code)}</pre>` : ''}<div class="opts">${order.map(i => `<button data-i="${i}">${esc(s.o[i])}</button>`).join('')}</div><div class="say" aria-live="polite"></div>`;
+  $('.opts', box).onclick = e => {
+    const b = e.target.closest('button'); if (!b || b.disabled) return;
+    const right = +b.dataset.i === s.a;
+    box.querySelectorAll('.opts button').forEach(x => { x.disabled = true; if (+x.dataset.i === s.a) x.className = 'ok'; });
+    if (!right) b.className = 'no';
+    const say = $('.say', box); say.className = 'say ' + (right ? 'ok' : 'no');
+    say.innerHTML = `<b>${right ? '맞았습니다.' : '아쉽습니다.'}</b> ${md(s.why)}`;
+    S.quiz[key] = {ok: right, t: Date.now()}; save(); done(right);
+  };
+}
+
+/* 코딩 문제 */
+function task(box, s, key, done) {
+  box.innerHTML = `<h2>직접 해보기</h2><p>${md(s.q)}</p><div id="e"></div><div class="say" aria-live="polite"></div>`;
+  const ed = editor($('#e', box), key, s.start, s.cases ? s.cases[0] : null, '<button class="go" id="grade">채점</button>');
+  const say = $('.say', box); let tries = 0;
+  const no = m => { tries++; say.className = 'say no'; say.innerHTML = `<b>아직입니다.</b> ${m}${tries > 0 ? `<div class="row"><button id="hint">힌트</button>${tries > 1 ? '<button id="sol">답 보기</button>' : ''}</div>` : ''}`;
+    $('#hint', say).onclick = e => e.currentTarget.parentNode.outerHTML = `<p class="note">${md(s.hint)}</p>`;
+    if ($('#sol', say)) $('#sol', say).onclick = () => { say.innerHTML = `<b>모범 답안</b> 읽고 나서 직접 입력해 보세요.<pre class="src">${esc(s.sol)}</pre>`; done(); }; };
+  $('#grade', box).onclick = async e => {
+    const b = e.currentTarget, src = ed.src; b.disabled = true; say.textContent = '';
+    const cases = s.cases || [''], add = s.add || '';
+    const r = await exec(cases.flatMap(c => [src, s.sol].map(x => ({src: x + add, stdin: c && '\0' + c}))));
+    b.disabled = false;
+    if (r === null) return;
+    if (r === 'timeout') return no(SLOW);
+    const norm = x => x.replace(/[ \t]+$/gm, '').trim();
+    for (let i = 0; i < cases.length; i++) {
+      const me = r[i * 2], want = r[i * 2 + 1];
+      if (me.err) { ed.show([me]); return no(`${cases[i] ? `입력이 <code>${esc(cases[i].replaceAll('\n', ' / '))}</code>일 때 ` : ''}오류가 났습니다. 위의 내용을 읽어 보세요.`); }
+      if (norm(me.out) !== norm(want.out)) return no(`${cases[i] ? `입력이 <code>${esc(cases[i].replaceAll('\n', ' / '))}</code>일 때 ` : ''}결과가 다릅니다.<pre class="src">기대한 결과\n${esc(want.out)}\n내 결과\n${esc(me.out || '(없음)')}</pre>`);
+    }
+    const bare = src.replace(/#.*$/gm, ''), miss = (s.need || []).find(([re]) => !new RegExp(re).test(bare));
+    if (miss) return no('결과는 맞습니다. ' + md(miss[1]));
+    say.className = 'say ok'; say.innerHTML = `<b>통과했습니다.</b> 다른 방법과 비교해 보세요.<pre class="src">${esc(s.sol)}</pre>`; done();
+  };
+}
+
+/* 화면 */
+let view = '';
+const go = h => { if (location.hash === '#' + h) route(); else location.hash = h; };
+const tabs = cur => `<nav aria-label="메뉴"><div class="wrap">${[['home', '배우기'], ['review', '복습'], ['play', '연습장']].map(([h, t]) => `<button data-go="${h}" ${h === cur ? 'aria-current="page"' : ''}>${t}</button>`).join('')}</div></nav>`;
+app.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) { e.preventDefault(); go(g.dataset.go); } });
+
+function snake(cur) { // 한 마디가 한 강. 배운 곳까지 노란색
+  const pt = i => { const r = i / 6 | 0, c = i % 6; return [35 + (r % 2 ? 5 - c : c) * 58, 34 + r * 58]; };
+  const path = n => { let d = `M${pt(0)}`; for (let i = 1; i <= n; i++) { const [x, y] = pt(i), [px, py] = pt(i - 1); d += y === py ? `L${x} ${y}` : `C${px + (px > 180 ? 20 : -20)} ${py} ${x + (x > 180 ? 20 : -20)} ${y} ${x} ${y}`; } return d; };
+  const [hx, hy] = pt(cur), dir = (cur / 6 | 0) % 2 ? -1 : 1;
+  return `<svg id="snake" viewBox="0 0 360 242" role="group" aria-label="강의 지도"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${path(23)}" stroke="#1a4565" stroke-width="36"/><path d="${path(cur)}" stroke="#d9a90f" stroke-width="38" transform="translate(0 3)"/><path d="${path(cur)}" stroke="#ffd43b" stroke-width="36"/></g>
+${LESSONS.map((l, i) => { const [x, y] = pt(i); return `<a href="#lesson-${l.id}" data-go="lesson-${l.id}" aria-label="${i + 1}강 ${l.t}"><circle cx="${x}" cy="${y}" r="24" fill="transparent"/>${i === cur ? '' : `<text x="${x}" y="${y}" fill="${i < cur ? '#10283d' : '#b9d3e6'}">${S.done[l.id] && i > cur ? '✓' : i + 1}</text>`}</a>`; }).join('')}
+<g transform="translate(${hx} ${hy}) scale(${dir} 1)" pointer-events="none"><path d="M24 2h9m0 0 5-4m-5 4 5 4" stroke="#ff7a66" stroke-width="2.5" fill="none" stroke-linecap="round"/><ellipse cx="4" cy="3" rx="25" ry="22" fill="#d9a90f"/><ellipse cx="4" rx="25" ry="22" fill="#ffd43b"/><circle cx="12" cy="-8" r="6" fill="#fff"/><circle cx="14" cy="-8" r="3" fill="#10283d"/><path d="M12 9q7 2 12-3" stroke="#10283d" stroke-width="2" fill="none" stroke-linecap="round"/></g></svg>`;
+}
+function home() {
+  view = 'home';
+  const n = LESSONS.filter(l => S.done[l.id]).length, i = LESSONS.findIndex(l => !S.done[l.id]), cur = i < 0 ? 23 : i, l = LESSONS[cur];
+  app.innerHTML = `<header><div class="wrap"><h1>틈틈이 파이썬</h1><p>${n ? `24강 중 ${n}강을 마쳤습니다.` : '한 강에 몇 분이면 됩니다.'}</p>${snake(cur)}<p id="off" role="status" style="font-size:14px;margin-bottom:8px">${offline}</p><button class="go" data-go="${i < 0 ? 'review' : 'lesson-' + l.id}">${i < 0 ? '모두 마쳤습니다. 복습하기' : `${cur + 1}강 ${l.t} ${S.step[l.id] ? '이어서 하기' : '시작하기'}`}</button></div></header>
+<main class="wrap" id="list">${UNITS.map((u, k) => `<h2>${u}</h2>${LESSONS.map((x, j) => x.u !== k ? '' : `<button data-go="lesson-${x.id}">${j + 1}강 ${x.t}<span class="${S.done[x.id] ? 'ok' : ''}">${S.done[x.id] ? '완료' : S.step[x.id] ? '학습 중' : x.s.length + '장'}</span></button>`).join('')}`).join('')}</main>${tabs('home')}`;
+}
+function lesson(id) {
+  const n = LESSONS.findIndex(l => l.id === id), l = LESSONS[n]; if (!l) return home();
+  view = 'lesson'; boot();
+  let i = Math.min(S.step[id] || 0, l.s.length - 1);
+  const finish = () => { S.done[id] ??= Date.now(); delete S.step[id]; save(); const nx = LESSONS[n + 1];
+    app.innerHTML = `<div class="top wrap"><b>${n + 1}강 ${l.t}</b></div><main class="wrap"><h2>${n + 1}강을 마쳤습니다.</h2><p>${nx ? `다음은 ${n + 2}강 ${nx.t}입니다.` : '마지막 강까지 왔습니다. 연습장에서 나만의 프로그램을 만들어 보세요.'} 틀린 퀴즈는 복습에 먼저 나옵니다.</p><div class="row">${nx ? `<button class="go" data-go="lesson-${nx.id}">다음 강 시작하기</button>` : '<button class="go" data-go="play">연습장 열기</button>'}<button data-go="home">목록으로</button></div></main>`; scrollTo(0, 0); };
+  const draw = () => {
+    const s = l.s[i], key = id + '/' + i, last = i === l.s.length - 1;
+    app.innerHTML = `<div style="background:var(--blue)"><div class="top wrap"><button data-go="home">목록</button><b>${n + 1}강 ${l.t}</b><span>${i + 1} / ${l.s.length}</span></div></div><div class="bar"><i style="width:${(i + 1) / l.s.length * 100}%"></i></div>
+<main class="wrap"><div id="step"></div>${i === 0 && !S.done[id] ? '<p class="note">이미 아는 내용인가요? <button id="skip">완료로 표시</button></p>' : ''}</main><nav id="foot" aria-label="카드 이동"><div class="wrap"><button id="prev" ${i ? '' : 'disabled'}>이전</button><button id="next" class="go">${last ? '마치기' : '다음'}</button></div></nav>`;
+    const box = $('#step'), next = $('#next'), open = () => { next.disabled = false; next.className = 'go'; next.textContent = last ? '마치기' : '다음'; };
+    if (s.k === 't') { box.innerHTML = `<h2>${s.h}</h2><p>${md(s.p)}</p><div id="e"></div>`; editor($('#e'), key, s.code, s.input); }
+    else if (s.k === 'q') { next.disabled = true; quiz(box, s, key, open); }
+    else { if (!S.done[id]) { next.textContent = '나중에 풀기'; next.className = ''; } task(box, s, key, open); }
+    const move = d => { i += d; S.step[id] = i; local(); draw(); scrollTo(0, 0); };
+    $('#prev').onclick = () => move(-1);
+    next.onclick = () => { if (!last) move(1); else if (next.textContent === '마치기') finish(); else { S.step[id] = i; local(); go('home'); } };
+    if ($('#skip')) $('#skip').onclick = finish;
+  };
+  draw();
+}
+function review() {
+  view = 'review';
+  const all = LESSONS.flatMap(l => l.s.map((s, i) => ({s, key: l.id + '/' + i, l})).filter(x => x.s.k === 'q' && (S.done[l.id] || S.quiz[x.key])));
+  const set = all.map(x => ({...x, r: (S.quiz[x.key]?.ok === false ? 0 : 1) + Math.random() * .9})).sort((a, b) => a.r - b.r).slice(0, 5);
+  let i = 0, ok = 0;
+  const draw = () => {
+    const x = set[i];
+    app.innerHTML = `<div style="background:var(--blue)"><div class="top wrap"><b>복습</b>${x ? `<span>${i + 1} / ${set.length}</span>` : ''}</div></div><main class="wrap"><div id="step"></div><div class="row"><button class="go" id="nx" hidden>${i === set.length - 1 ? '결과 보기' : '다음 문제'}</button></div></main>${tabs('review')}`;
+    if (x) { quiz($('#step'), x.s, x.key, r => { ok += r; $('#nx').hidden = false; }); $('#nx').onclick = () => { i++; draw(); scrollTo(0, 0); }; }
+    else if (!set.length) $('#step').innerHTML = '<h2>아직 복습할 문제가 없습니다.</h2><p>한 강을 마치면 그 강의 퀴즈가 여기에 모입니다.</p><div class="row"><button class="go" data-go="home">강의 고르기</button></div>';
+    else { $('#step').innerHTML = `<h2>${set.length}문제 중 ${ok}문제를 맞혔습니다.</h2><p>틀린 문제는 다음 복습에 먼저 나옵니다.</p><div class="row"><button class="go" data-go="review">5문제 더</button></div>`; }
+  };
+  draw();
+}
+function play() {
+  view = 'play';
+  app.innerHTML = `<div style="background:var(--blue)"><div class="top wrap"><b>연습장</b></div></div><main class="wrap"><p>마음대로 써 보세요. 코드는 이 기기에 저장됩니다.</p><div id="e"></div></main>${tabs('play')}`;
+  editor($('#e'), 'play', 'for i in range(1, 6):\n    print("*" * i)\n');
+}
+function route() { const h = location.hash.slice(1); if (h.startsWith('lesson-')) lesson(h.slice(7)); else if (h === 'review') review(); else if (h === 'play') play(); else home(); scrollTo(0, 0); }
+addEventListener('hashchange', route); route();
+}
+</script></body></html>
